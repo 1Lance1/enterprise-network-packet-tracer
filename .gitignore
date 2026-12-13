@@ -1,0 +1,19 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.backup
+
+# Editor files
+*.swp
+*.swo
+*~
