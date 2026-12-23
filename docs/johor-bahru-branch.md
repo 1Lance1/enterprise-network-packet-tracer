@@ -55,8 +55,7 @@ After placing the required devices, the physical connections between them were c
 The WAN connection between `JB-R1` and `KL-R1` is established through a serial link during branch integration. The link uses the `203.0.113.8/30` subnet, with `203.0.113.10` assigned to JB and `203.0.113.9` assigned to KL.
 ___
 ## Layer 3 Design and Addressing
-The JB branch uses `JB-DSW1` as the main Layer 3 device for the local networks. The multilayer switch provides the default gateways and performs inter-VLAN routing for the IT, WLAN, Server Farm, and infrastructure networks. `JB-R1` is responsible for routing traffic between the JB branch and the rest of the network through OSPF. The JB branch uses the `10.40.0.0/16` address block for its IT, WLAN,
-infrastructure management, and internal routed transit networks, which are subdivided using VLSM. The Server Farm uses a separate `198.51.100.0/28` TEST-NET subnet for this Packet Tracer simulation.
+The JB branch uses `JB-DSW1` as the main Layer 3 device for the local networks. The multilayer switch provides the default gateways and performs inter-VLAN routing for the IT, WLAN, Server Farm, and infrastructure networks. `JB-R1` is responsible for routing traffic between the JB branch and the rest of the network through OSPF. The JB branch uses the `10.40.0.0/16` address block for its IT, WLAN, infrastructure management, and internal routed transit networks, which are subdivided using VLSM. The Server Farm uses a separate `198.51.100.0/28` TEST-NET subnet for this Packet Tracer simulation.
 
 | Network                                    | Gateway on JB-DSW1 |
 | ------------------------------------------ | ------------------ |

@@ -1,6 +1,6 @@
 # Multi-Site Enterprise Network Design & Implementation
 
-A multi-site enterprise network designed and implemented using **Cisco Packet Tracer** as a group project. The project connects four locations — Kuala Lumpur HQ, Penang, Malacca, and Johor Bahru — through a hub-and-spoke WAN architecture.
+A multi-site enterprise network designed and implemented using **Cisco Packet Tracer** as a group project. The project connects four locations - Kuala Lumpur HQ, Penang, Malacca, and Johor Bahru - through a hub-and-spoke WAN architecture.
 
 [![Full Enterprise Network Topology](images/topology/enterprise-network-overview.png)](images/topology/enterprise-network-overview.png)
 
@@ -145,17 +145,8 @@ The Server Farm uses `198.51.100.0/28`, while the WAN links use subnets from `20
 
 ## Individual Contribution
 
-This was a group project. My primary implementation responsibility was the
-**Johor Bahru branch**, including VLAN segmentation, inter-VLAN routing,
-centralized network services, wireless connectivity, Layer 2 security
-configurations, and technical documentation.
+This was a group project. My primary implementation responsibility was the **Johor Bahru branch**, including VLAN segmentation, inter-VLAN routing, centralized network services, wireless connectivity, Layer 2 security configurations, and technical documentation.
 
-I was also **solely responsible for integrating all four branch networks**
-(Kuala Lumpur HQ, Penang, Malacca, and Johor Bahru) into the final enterprise
-topology. This involved integrating the existing branch configurations,
-diagnosing and resolving cross-branch configuration faults, and verifying
-OSPF adjacencies and route exchange, centralized DHCP allocation, and
-end-to-end connectivity to shared network services.
+I was also **solely responsible for integrating all four branch networks** (Kuala Lumpur HQ, Penang, Malacca, and Johor Bahru) into the final enterprise topology. This involved integrating the existing branch configurations, diagnosing and resolving cross-branch configuration faults, and verifying OSPF adjacencies and route exchange, centralized DHCP allocation, and end-to-end connectivity to shared network services.
 
-The Kuala Lumpur, Penang, and Malacca branch networks were initially
-implemented by my teammates.
+The Kuala Lumpur, Penang, and Malacca branch networks were initially implemented by my teammates.

@@ -2,14 +2,9 @@
 
 ## Integration Scope
 
-This was a group project involving four branch networks. The Kuala Lumpur,
-Penang, and Malacca LAN configurations were initially implemented by
-teammates, while I was responsible for implementing the Johor Bahru branch.
+This was a group project involving four branch networks. The Kuala Lumpur, Penang, and Malacca LAN configurations were initially implemented by teammates, while I was responsible for implementing the Johor Bahru branch.
 
-I was independently responsible for integrating all four branches into
-the final hub-and-spoke enterprise topology. This included WAN integration,
-OSPF routing verification, end-to-end connectivity testing, and diagnosing
-and resolving configuration faults across the existing branch networks.
+I was independently responsible for integrating all four branches into the final hub-and-spoke enterprise topology. This included WAN integration, OSPF routing verification, end-to-end connectivity testing, and diagnosing and resolving configuration faults across the existing branch networks.
 
 ## Pre-Integration Branch Verification
 
