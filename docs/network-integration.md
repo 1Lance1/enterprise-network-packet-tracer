@@ -1,4 +1,17 @@
-# Pre-Integration Branch Verification
+# Multi-Site Enterprise Network Integration
+
+## Integration Scope
+
+This was a group project involving four branch networks. The Kuala Lumpur,
+Penang, and Malacca LAN configurations were initially implemented by
+teammates, while I was responsible for implementing the Johor Bahru branch.
+
+I was independently responsible for integrating all four branches into
+the final hub-and-spoke enterprise topology. This included WAN integration,
+OSPF routing verification, end-to-end connectivity testing, and diagnosing
+and resolving configuration faults across the existing branch networks.
+
+## Pre-Integration Branch Verification
 
 Before connecting the branches to the enterprise WAN, the existing configurations of Penang, Malacca, and Kuala Lumpur HQ were reviewed to confirm that their local networks were operational. Verification included VLAN and trunk configurations, OSPF routing, Layer 2 security features, and branch-specific implementations such as HSRP and EtherChannel.
 
@@ -8,55 +21,54 @@ Before connecting the branches to the enterprise WAN, the existing configuration
 | Malacca      | VLANs, trunks, router-on-a-stick, OSPF, DHCP relay, inter-VLAN connectivity | Verified |
 | Kuala Lumpur | VLANs, HSRP, EtherChannel, local client connectivity                        | Verified |
 
-## Penang Branch
+### Penang Branch
 
-### OSPF Verification
+#### OSPF Verification
 
 The `show ip protocols` output on `PEN-R1` confirmed that OSPF Process 1 was configured with Router ID `2.2.2.2`. The relevant Penang networks were included in OSPF, and the router was prepared to establish a routing adjacency with Kuala Lumpur HQ after WAN integration.
 
 ![pen-r1-ospf-protocol-verification.png](../images/routing/pen-r1-ospf-protocol-verification.png)
-### DHCP Snooping Verification
+#### DHCP Snooping Verification
 
 The `show ip dhcp snooping` output on `PEN-SW1` confirmed that DHCP Snooping was enabled for VLANs 210, 220, and 230. The uplink interfaces were configured as trusted, while the client-facing interface remained untrusted to help prevent unauthorized DHCP server responses.
 
 ![pen-sw1-dhcp-snooping-verification.png](../images/dhcp/pen-sw1-dhcp-snooping-verification.png)
 ___
-## Malacca Branch
+### Malacca Branch
 
-### OSPF Verification
+#### OSPF Verification
 
 The `show ip protocols` output on `MEL-R1` confirmed that OSPF Process 1 was configured with Router ID `3.3.3.3`. The Malacca VLAN networks and WAN subnet were included in the routing configuration, preparing the branch for route exchange with Kuala Lumpur HQ.
 
 ![mel-r1-ospf-protocol-verification.png](../images/routing/mel-r1-ospf-protocol-verification.png)
 
-### Trunk Verification
+#### Trunk Verification
 
 The `show interfaces trunk` output on `MEL-SW1` confirmed that `Fa0/1` was operating as an 802.1Q trunk with native VLAN 999. VLANs 310, 320, 390, and 999 were allowed and forwarding across the trunk.
 
 ![mel-sw1-trunk-verification.png](../images/configuration/mel-sw1-trunk-verification.png)
 
-### Inter-VLAN Connectivity Verification
+#### Inter-VLAN Connectivity Verification
 
 Ping tests from the Development PC successfully reached `10.30.0.1` and `10.30.0.65`, confirming connectivity to the local gateway and successful routing to another VLAN's gateway through the router-on-a-stick configuration.
 
 ![mel-development-pc-inter-vlan-ping.png](../images/connectivity/mel-development-pc-inter-vlan-ping.png)
-
 ___
-## Kuala Lumpur Branch
+### Kuala Lumpur Branch
 
-### HSRP and EtherChannel Verification
+#### HSRP and EtherChannel Verification
 
 The `show standby brief` output on `KL-L3SW1` confirmed that HSRP was configured for the headquarters VLANs, providing virtual default gateways and gateway redundancy between the Layer 3 switches. The `show etherchannel summary` output also confirmed that Port-channel 1 was operational, with its member interfaces bundled using LACP.
 
 ![kl-l3sw1-hsrp-etherchannel-verification.png](../images/configuration/kl-l3sw1-hsrp-etherchannel-verification.png)
 
-### Local Connectivity Verification
+#### Local Connectivity Verification
 
 Ping tests from the Design PC successfully reached its HSRP virtual gateway (`10.10.0.1`) and the Management VLAN gateway (`10.10.0.65`). This verified local gateway connectivity and inter-VLAN routing within Kuala Lumpur HQ.
 
 ![kl-design-pc-inter-vlan-ping.png](../images/connectivity/kl-design-pc-inter-vlan-ping.png)
 ___
-# WAN Integration with Kuala Lumpur HQ
+## WAN Integration with Kuala Lumpur HQ
 
 The Penang, Malacca, and Johor Bahru branches were connected to Kuala Lumpur HQ using a hub-and-spoke WAN topology. Each branch was assigned a dedicated point-to-point serial connection with a `/30` subnet, while OSPF Area 0 was used to exchange routing information between the branches and headquarters.
 
@@ -68,7 +80,7 @@ Serial interface modules were installed where required, and the previously confi
 |KL ↔ Malacca|`203.0.113.4/30`|`203.0.113.5`|`203.0.113.6`|
 |KL ↔ JB|`203.0.113.8/30`|`203.0.113.9`|`203.0.113.10`|
 ___
-## Johor Bahru WAN Integration
+### Johor Bahru WAN Integration
 
 The Johor Bahru router (`JB-R1`) was connected to `KL-R1` through the `203.0.113.8/30` serial WAN subnet. The Kuala Lumpur interface was assigned `203.0.113.9`, while the Johor Bahru interface used `203.0.113.10`. The serial interface was enabled and included in OSPF Area 0 to support dynamic routing between the two locations.
 
@@ -78,7 +90,7 @@ Following the WAN configuration, OSPF neighbor and routing information was check
 
 ![kl-r1-jb-ospf-neighbor-routes.png](../images/routing/kl-r1-jb-ospf-neighbor-routes.png)
 ___
-## Penang WAN Integration
+### Penang WAN Integration
 
 The Penang router (`PEN-R1`) was connected to Kuala Lumpur HQ using the `203.0.113.0/30` serial WAN subnet. The Penang interface was assigned `203.0.113.2`, while `KL-R1` used `203.0.113.1`. The previous Ethernet WAN configuration was replaced with the serial connection, and the interface was included in OSPF Area 0.
 
@@ -88,15 +100,15 @@ OSPF neighbor verification on `KL-R1` confirmed that the Penang router had estab
 
 ![kl-r1-pen-ospf-neighbor-verification.png](../images/routing/kl-r1-pen-ospf-neighbor-verification.png)
 ___
-## Malacca WAN Integration
+### Malacca WAN Integration
 
 The Malacca router (`MEL-R1`) was connected to `KL-R1` using the `203.0.113.4/30` serial WAN subnet. The Kuala Lumpur interface was assigned `203.0.113.5`, while Malacca used `203.0.113.6`. The serial interfaces were configured and enabled, with OSPF Area 0 used for dynamic routing.
 
-KL-R1 serial interface configuration
+**KL-R1 serial interface configuration**
 
 ![kl-r1-mel-serial-wan-configuration.png](../images/routing/kl-r1-mel-serial-wan-configuration.png)
 
-MEL-R1 serial interface configuration
+**MEL-R1 serial interface configuration**
 
 ![mel-r1-serial-wan-configuration.png](../images/routing/mel-r1-serial-wan-configuration.png)
 
@@ -104,7 +116,7 @@ Following the configuration, a ping test from `KL-R1` to `203.0.113.6` was succe
 
 ![kl-r1-mel-wan-ping-ospf-verification.png](../images/routing/kl-r1-mel-wan-ping-ospf-verification.png)
 ___
-## Final OSPF Routing Verification
+### Final OSPF Routing Verification
 
 After connecting all three branches, OSPF was verified on `KL-R1` to confirm successful neighbor adjacencies and route exchange across the integrated network.
 
@@ -112,19 +124,42 @@ The `show ip ospf neighbor` output confirmed that `KL-R1` had established adjace
 
 ![kl-r1-ospf-neighbor-verification.png](../images/routing/kl-r1-ospf-neighbor-verification.png)
 
-The `show ip route ospf` output showed OSPF-learned routes for individual subnets within the Penang (`10.20.0.0/16`), Malacca (`10.30.0.0/16`), and Johor Bahru (`10.40.0.0/16`) address blocks, reachable through their respective serial WAN interfaces.
+The `show ip route ospf` output showed OSPF-learned routes for the individual subnets within the Penang (`10.20.0.0/16`), Malacca (`10.30.0.0/16`), and Johor Bahru (`10.40.0.0/16`) address blocks. These routes were reachable through their respective serial WAN interfaces.
 
 ![kl-r1-final-ospf-routing-table.png](../images/routing/kl-r1-final-ospf-routing-table.png)
 
 These results confirmed that OSPF adjacencies were established and routing information was successfully exchanged across the hub-and-spoke WAN topology.
 ___
-# Final Integration Testing
+## Centralized DHCP Configuration
+
+The centralized DHCP server located in the Johor Bahru server farm was configured to provide IP addresses to the required client and infrastructure VLANs across all four locations. The final configuration included DHCP pools for Kuala Lumpur, Penang, Malacca, and Johor Bahru.
+
+The complete DHCP pool table below summarizes the default gateways, starting IP addresses, prefix lengths, and maximum number of addresses available in each pool.
+
+| Branch  | Pool              | Gateway       | Start IP      | Prefix Length | Max. Users | Verified |
+| ------- | ----------------- | ------------- | ------------- | ------------- | ---------- | -------- |
+| KL      | `KL-DESIGN`       | `10.10.0.1`   | `10.10.0.10`  | `/26`         | 53         | ✓        |
+| KL      | `KL-HR`           | `10.10.0.97`  | `10.10.0.106` | `/27`         | 21         | ✓        |
+| KL      | `KL-MANAGEMENT`   | `10.10.0.65`  | `10.10.0.74`  | `/27`         | 21         | ✓        |
+| Malacca | `MEL-DEVELOPMENT` | `10.30.0.1`   | `10.30.0.10`  | `/26`         | 53         | ✓        |
+| Malacca | `MEL-MANAGEMENT`  | `10.30.0.65`  | `10.30.0.74`  | `/27`         | 21         | ✓        |
+| Penang  | `PEN-DELIVERY`    | `10.20.0.97`  | `10.20.0.106` | `/27`         | 21         | ✓        |
+| Penang  | `PEN-RND`         | `10.20.0.1`   | `10.20.0.10`  | `/26`         | 53         | ✓        |
+| Penang  | `PEN-FINANCE`     | `10.20.0.65`  | `10.20.0.74`  | `/27`         | 21         | ✓        |
+| Penang  | `PEN-INFRA`       | `10.20.0.129` | `10.20.0.135` | `/28`         | 3          | ✓        |
+| JB      | `JB-INFRA`        | `10.40.0.129` | `10.40.0.135` | `/28`         | 3          | ✓        |
+| JB      | `JB-WLAN`         | `10.40.0.65`  | `10.40.0.74`  | `/26`         | 53         | ✓        |
+| JB      | `JB-IT`           | `10.40.0.1`   | `10.40.0.10`  | `/26`         | 53         | ✓        |
+
+![centralized-dhcp-final-pools.png](../images/dhcp/centralized-dhcp-final-pools.png)
+___
+## Final Integration Testing
 
 Following WAN integration, end-to-end testing was performed across all four locations to verify interbranch connectivity and access to centralized network services. The tests included DHCP address allocation, DNS resolution, web server access, and communication between devices on different branch networks.
 
 Several configuration issues were identified during testing and resolved before the final connectivity checks were completed.
 
-## Johor Bahru - Connectivity and Web Services
+### Johor Bahru - Connectivity and Web Services
 
 Testing was performed from `JB-IT-PC2` to verify connectivity to local and centralized network services. Ping tests to the Johor Bahru gateway and server farm addresses were successful, confirming that the client could reach the required network destinations.
 
@@ -134,7 +169,7 @@ The client also successfully accessed `www.sre.local`, which resolved to the cen
 
 ![jb-it-pc2-web-server-access.png](../images/connectivity/jb-it-pc2-web-server-access.png)
 ___
-## Penang - DHCP and Wireless Connectivity
+### Penang - DHCP and Wireless Connectivity
 
 During integration testing, `PEN-AP1` initially failed to obtain an IP address from the centralized DHCP server. Inspection of `PEN-R1` revealed that the DHCP relay configuration was missing from the VLAN 290 subinterface.
 
@@ -158,7 +193,7 @@ Further testing from a Penang wireless laptop confirmed successful access to `ww
 
 ![pen-delivery-laptop-cross-branch-ping.png](../images/connectivity/pen-delivery-laptop-cross-branch-ping.png)
 ___
-## Malacca - DHCP and Port Security Troubleshooting
+### Malacca - DHCP and Port Security Troubleshooting
 
 During Malacca integration testing, the client PCs initially failed to obtain IP addresses through DHCP. Although the centralized DHCP server was reachable from the router, the affected clients were unable to communicate normally through their access switch ports.
 
@@ -172,7 +207,7 @@ Further verification showed that the affected access interfaces had entered the 
 
 ![mel-sw1-port-security-violation.png](../images/configuration/mel-sw1-port-security-violation.png)
 
-The issue was resolved by clearing the stale sticky MAC address entries and re-enabling the affected interfaces. Port Security remained enabled, allowing the legitimate client MAC addresses to be learned again.
+The issue was resolved by removing the stale sticky MAC address entries and recovering the affected interfaces from the err-disabled state.
 
 ![mel-sw1-port-security-recovery.png](../images/configuration/mel-sw1-port-security-recovery.png)
 
@@ -184,30 +219,8 @@ Additional ping tests confirmed that Malacca clients could communicate with thei
 
 ![mel-management-pc-server-farm-ping.png](../images/connectivity/mel-management-pc-server-farm-ping.png)
 ___
-# Centralized DHCP Configuration
 
-The centralized DHCP server located in the Johor Bahru server farm was configured to provide IP addresses to the required client and infrastructure VLANs across all four locations. The final configuration included DHCP pools for Kuala Lumpur, Penang, Malacca, and Johor Bahru.
-
-The complete DHCP pool table below summarizes the default gateways, starting IP addresses, prefix lengths, and maximum number of addresses available in each pool.
-
-| Branch  | Pool              | Gateway       | Start IP      | Prefix Length | Max. Users | Verified |
-| ------- | ----------------- | ------------- | ------------- | ------------- | ---------- | -------- |
-| KL      | `KL-DESIGN`       | `10.10.0.1`   | `10.10.0.10`  | `/26`         | 53         | ✓        |
-| KL      | `KL-HR`           | `10.10.0.97`  | `10.10.0.106` | `/27`         | 21         | ✓        |
-| KL      | `KL-MANAGEMENT`   | `10.10.0.65`  | `10.10.0.74`  | `/27`         | 21         | ✓        |
-| Malacca | `MEL-DEVELOPMENT` | `10.30.0.1`   | `10.30.0.10`  | `/26`         | 53         | ✓        |
-| Malacca | `MEL-MANAGEMENT`  | `10.30.0.65`  | `10.30.0.74`  | `/27`         | 21         | ✓        |
-| Penang  | `PEN-DELIVERY`    | `10.20.0.97`  | `10.20.0.106` | `/27`         | 21         | ✓        |
-| Penang  | `PEN-RND`         | `10.20.0.1`   | `10.20.0.10`  | `/26`         | 53         | ✓        |
-| Penang  | `PEN-FINANCE`     | `10.20.0.65`  | `10.20.0.74`  | `/27`         | 21         | ✓        |
-| Penang  | `PEN-INFRA`       | `10.20.0.129` | `10.20.0.135` | `/28`         | 3          | ✓        |
-| JB      | `JB-INFRA`        | `10.40.0.129` | `10.40.0.135` | `/28`         | 3          | ✓        |
-| JB      | `JB-WLAN`         | `10.40.0.65`  | `10.40.0.74`  | `/26`         | 53         | ✓        |
-| JB      | `JB-IT`           | `10.40.0.1`   | `10.40.0.10`  | `/26`         | 53         | ✓        |
-
-![centralized-dhcp-final-pools.png](../images/dhcp/centralized-dhcp-final-pools.png)
-
-## Kuala Lumpur - DHCP and Routing Troubleshooting
+### Kuala Lumpur - DHCP and Routing Troubleshooting
 
 After the Kuala Lumpur DHCP pools were configured, the headquarters clients successfully obtained IP addresses from the centralized DHCP server.
 
@@ -234,7 +247,7 @@ Following the correction, the KL Design PC successfully reached the centralized 
 
 ![kl-design-pc-server-farm-ping-traceroute.png](../images/connectivity/kl-design-pc-server-farm-ping-traceroute.png)
 ___
-# Final Integration Summary
+## Final Integration Summary
 
 The final tests confirmed that the four branches could communicate through the integrated WAN and access the centralized services hosted in Johor Bahru. DHCP allocation, DNS resolution, HTTP access, and interbranch connectivity were successfully verified.
 

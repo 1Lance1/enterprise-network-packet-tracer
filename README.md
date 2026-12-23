@@ -2,7 +2,9 @@
 
 A multi-site enterprise network designed and implemented using **Cisco Packet Tracer** as a group project. The project connects four locations — Kuala Lumpur HQ, Penang, Malacca, and Johor Bahru — through a hub-and-spoke WAN architecture.
 
-![Johor Bahru Branch Topology](images/topology/jb_basic_topology_after_cabling.png)
+[![Full Enterprise Network Topology](images/topology/enterprise-network-overview.png)](images/topology/enterprise-network-overview.png)
+
+*Four-site enterprise network using a hub-and-spoke WAN architecture, with Kuala Lumpur HQ acting as the central hub.*
 
 ## Project Overview
 
@@ -32,7 +34,8 @@ A centralized Server Farm hosted at the Johor Bahru branch provides DHCP, DNS, F
 - Separate wireless client and infrastructure management VLANs.
 
 **Network Security**
-- DHCP Snooping and Dynamic ARP Inspection (DAI).
+- DHCP Snooping on selected client and infrastructure VLANs.
+- Dynamic ARP Inspection (DAI) on the Johor Bahru IT VLAN (VLAN 410).
 - PortFast and BPDU Guard on designated end-device ports.
 - Unused switch port shutdown and VLAN isolation.
 - Explicit trunk configuration and DTP negotiation disabled.
@@ -59,7 +62,7 @@ The Server Farm contains the following services:
 | Web | `198.51.100.4` | HTTP / HTTPS |
 | DHCP | `198.51.100.5` | DHCP |
 
-## Technologies and Protocols
+## Technologies and Protocols Used Across the Project
 
 - Cisco Packet Tracer
 - VLANs and IEEE 802.1Q trunking
@@ -87,6 +90,19 @@ The project includes documented configuration and connectivity verification, inc
 - Interbranch connectivity and centralized service access.
 
 **Simulation limitation:** The DAI configuration was verified, but the negative ARP inspection test did not demonstrate packet drops in Packet Tracer. The documentation records this limitation rather than claiming a successful rejection test.
+
+## Integration Troubleshooting
+
+During integration and end-to-end testing, several configuration faults
+were identified and resolved:
+
+- **Penang:** Corrected a missing DHCP relay configuration that prevented
+  infrastructure devices from obtaining addresses from the centralized
+  DHCP server.
+- **Malacca:** Diagnosed stale sticky MAC address entries that caused
+  Port Security violations and access ports to enter the err-disabled state.
+- **Kuala Lumpur:** Identified and corrected a missing default route on
+  `KL-L3SW2`, restoring connectivity to remote branches and centralized services.
 
 ## Repository Contents
 
@@ -129,4 +145,17 @@ The Server Farm uses `198.51.100.0/28`, while the WAN links use subnets from `20
 
 ## Individual Contribution
 
-This was a group project. My primary contribution focused on the **Johor Bahru branch implementation**, including network segmentation, inter-VLAN routing, centralized services, wireless connectivity, Layer 2 security configurations, and technical documentation. I also contributed to branch integration and network verification.
+This was a group project. My primary implementation responsibility was the
+**Johor Bahru branch**, including VLAN segmentation, inter-VLAN routing,
+centralized network services, wireless connectivity, Layer 2 security
+configurations, and technical documentation.
+
+I was also **solely responsible for integrating all four branch networks**
+(Kuala Lumpur HQ, Penang, Malacca, and Johor Bahru) into the final enterprise
+topology. This involved integrating the existing branch configurations,
+diagnosing and resolving cross-branch configuration faults, and verifying
+OSPF adjacencies and route exchange, centralized DHCP allocation, and
+end-to-end connectivity to shared network services.
+
+The Kuala Lumpur, Penang, and Malacca branch networks were initially
+implemented by my teammates.
